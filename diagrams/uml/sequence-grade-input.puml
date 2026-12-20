@@ -1,0 +1,28 @@
+@startuml Sequence - Grade Input
+actor Teacher
+participant "Web Client" as UI
+participant "API Gateway" as GW
+participant "Grade Service" as GS
+participant "Rating Service" as RS
+database "PostgreSQL" as DB
+
+Teacher -> UI : Open statement
+UI -> GW : GET /statements/{id}
+GW -> GS : getStatement(id)
+GS -> DB : SELECT
+DB --> GS : statement
+GS --> GW : statement
+GW --> UI : JSON
+UI --> Teacher : render
+
+Teacher -> UI : Enter grades
+UI -> GW : POST /grades
+GW -> GS : validateAndSave(grades)
+GS -> DB : INSERT/UPDATE grade
+GS -> RS : recalculate(studentId, disciplineId)
+RS -> DB : UPDATE rating
+RS --> GS : result
+GS --> GW : OK
+GW --> UI : OK
+UI --> Teacher : confirmation
+@enduml
