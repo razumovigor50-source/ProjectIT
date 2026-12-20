@@ -1,0 +1,15 @@
+@startuml Sequence - Rating Calculation
+participant "Rating Service" as RS
+participant "Grade Service" as GS
+database "PostgreSQL" as DB
+participant "Report Service" as RP
+
+RS -> DB : SELECT grades, weights
+DB --> RS : data
+RS -> RS : accumulated = sum(value * weight)
+RS -> DB : UPDATE rating.accumulated
+RS -> GS : notify calculated
+GS -> RP : request report update
+RP -> DB : SELECT rating
+RP --> GS : report ready
+@enduml
