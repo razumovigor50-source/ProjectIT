@@ -1,0 +1,76 @@
+@startuml Class Diagram
+skinparam classAttributeIconSize 0
+class Student {
+  +id: int
+  +fullName: string
+  +recordBook: string
+  +getRatings(): List<Rating>
+}
+class Group {
+  +id: int
+  +name: string
+  +course: int
+}
+class Teacher {
+  +id: int
+  +fullName: string
+  +position: string
+}
+class Discipline {
+  +id: int
+  +code: string
+  +name: string
+  +getModules(): List<Module>
+}
+class Module {
+  +id: int
+  +name: string
+  +orderNo: int
+}
+class Event {
+  +id: int
+  +type: string
+  +maxScore: decimal
+  +weight: decimal
+}
+class Grade {
+  +id: int
+  +value: decimal
+  +date: date
+  +comment: string
+}
+class Rating {
+  +id: int
+  +accumulated: decimal
+  +final: decimal
+  +grade: string
+  +calculate(): void
+}
+class Statement {
+  +id: int
+  +status: string
+  +closedAt: date
+  +close(): void
+}
+class User {
+  +id: int
+  +login: string
+  +role: Role
+}
+class Role {
+  +id: int
+  +name: string
+}
+
+Group "1" -- "*" Student
+Student "1" -- "*" Grade
+Event "1" -- "*" Grade
+Module "1" -- "*" Event
+Discipline "1" -- "*" Module
+Teacher "1" -- "*" Event
+Student "1" -- "*" Rating
+Discipline "1" -- "*" Rating
+Student "1" -- "*" Statement
+Discipline "1" -- "*" Statement
+User "*" -- "1" Role
+@enduml
