@@ -1,0 +1,32 @@
+@startuml Component Diagram
+package "Client Layer" {
+  [SPA Web Client]
+}
+package "Server Layer" {
+  [API Gateway]
+  [Auth Service]
+  [Reference Service]
+  [Grade & Statement Service]
+  [Rating Service]
+  [Report Service]
+  [Audit Service]
+  [Integration Service]
+}
+database "PostgreSQL" as DB
+[External: Portal, LDAP/SSO, S3] as EXT
+
+[SPA Web Client] --> [API Gateway]
+[API Gateway] --> [Auth Service]
+[API Gateway] --> [Reference Service]
+[API Gateway] --> [Grade & Statement Service]
+[API Gateway] --> [Rating Service]
+[API Gateway] --> [Report Service]
+[API Gateway] --> [Audit Service]
+[Reference Service] --> DB
+[Grade & Statement Service] --> DB
+[Rating Service] --> DB
+[Report Service] --> DB
+[Audit Service] --> DB
+[Integration Service] --> EXT
+[Grade & Statement Service] --> [Integration Service]
+@enduml
