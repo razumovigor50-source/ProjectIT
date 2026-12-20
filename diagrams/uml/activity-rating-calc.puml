@@ -1,0 +1,21 @@
+@startuml Activity - Rating Calculation
+start
+:Open statement;
+:Check permissions and status;
+if (Permissions ok and statement open?) then (yes)
+  :Enter grades;
+  :Validate values;
+  if (Values valid?) then (yes)
+    :Save grades;
+    :Recalculate accumulated rating;
+    :Calculate final grade;
+    :Log audit event;
+  else (no)
+    :Show validation errors;
+  endif
+else (no)
+  :Deny access;
+endif
+:Generate report/statement;
+stop
+@enduml
