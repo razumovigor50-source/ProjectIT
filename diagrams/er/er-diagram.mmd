@@ -1,0 +1,28 @@
+erDiagram
+  GROUP ||--o{ STUDENT : contains
+  STUDENT ||--o{ GRADE : receives
+  EVENT ||--o{ GRADE : assessed_by
+  MODULE ||--o{ EVENT : includes
+  DISCIPLINE ||--o{ MODULE : consists_of
+  SEMESTER ||--o{ DISCIPLINE : includes
+  TEACHER ||--o{ EVENT : conducts
+  STUDENT ||--o{ RATING : has
+  DISCIPLINE ||--o{ RATING : calculated_for
+  STUDENT ||--o{ STATEMENT : included_in
+  DISCIPLINE ||--o{ STATEMENT : forms
+  USER ||--o{ AUDIT_LOG : performs
+  ROLE ||--o{ USER : assigned
+
+  GROUP { int id PK; string name; int course; }
+  STUDENT { int id PK; string full_name; int group_id FK; string record_book; }
+  TEACHER { int id PK; string full_name; string position; }
+  DISCIPLINE { int id PK; string code; string name; int semester_id FK; }
+  SEMESTER { int id PK; string name; date start; date end; }
+  MODULE { int id PK; int discipline_id FK; string name; int order_no; }
+  EVENT { int id PK; int module_id FK; int teacher_id FK; string type; int max_score; decimal weight; }
+  GRADE { int id PK; int student_id FK; int event_id FK; decimal value; date date; string comment; }
+  RATING { int id PK; int student_id FK; int discipline_id FK; decimal accumulated; decimal final; string grade; }
+  STATEMENT { int id PK; int student_id FK; int discipline_id FK; string status; date closed_at; }
+  USER { int id PK; string login; string password_hash; int role_id FK; bool active; }
+  ROLE { int id PK; string name; }
+  AUDIT_LOG { int id PK; int user_id FK; string action; datetime created_at; }
