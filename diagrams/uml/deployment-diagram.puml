@@ -1,0 +1,30 @@
+@startuml Deployment Diagram
+node "User Device" {
+  [Browser]
+}
+node "DMZ" {
+  [Nginx Reverse Proxy]
+}
+node "App Server" {
+  [API Gateway]
+  [Application Services]
+}
+node "DB Server" {
+  database "PostgreSQL" as DB
+}
+node "Storage" {
+  [S3/MinIO]
+}
+cloud "External Systems" {
+  [Portal]
+  [LDAP/SSO]
+}
+
+[Browser] --> [Nginx Reverse Proxy] : HTTPS
+[Nginx Reverse Proxy] --> [API Gateway] : HTTP/HTTPS
+[API Gateway] --> [Application Services]
+[Application Services] --> DB
+[Application Services] --> [S3/MinIO]
+[Application Services] --> [Portal]
+[API Gateway] --> [LDAP/SSO]
+@enduml
