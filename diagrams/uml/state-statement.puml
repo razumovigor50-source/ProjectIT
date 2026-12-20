@@ -1,0 +1,11 @@
+@startuml State Diagram - Statement
+[*] --> Draft : create
+Draft --> Open : open()
+Open --> Open : editGrades()
+Open --> UnderReview : submit()
+UnderReview --> Open : returnForRevision()
+UnderReview --> Closed : approve()
+Closed --> Archived : expirePeriod()
+Closed --> Open : reopen(admin)
+Archived --> [*]
+@enduml
